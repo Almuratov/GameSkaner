@@ -1,0 +1,66 @@
+*Python kutubxonalar: Playwright va aiogram .
+*Skript ishga tushgach saytga: https://www.flashscore.com/ kiradi 
+*Telegram bot api .env ga saqlash xojat emas: "8613491177:AAFBvQPAOfbRJ7XZa789dKiJZQ_p-zkaVuw"
+1)Sayt yuklanib bo'lgach darxol Button "I Accept" bosadi bu buttonni bosish uchun vaqt kutmaydi. .
+-) Button "I Accept" : <div id="onetrust-button-group"><button id="onetrust-accept-btn-handler">I Accept</button> <button id="onetrust-reject-all-handler">Reject All</button> <button id="onetrust-pc-btn-handler" aria-label="Manage Preferences, Opens the preference center dialog">Manage Preferences</button></div>
+;
+
+2) Asosiy saxifadan menyu top qatoridan "Basketball" tabni bosadi.
+<a href="/basketball/" class="menuTop__item" data-sport-id="3" data-lux-conversion="navSport:basketball">
+                <svg class="menuTop__icon">
+                    <use xlink:href="/res/_fs/image/13_symbols/sport.svg#basketball"></use>
+                </svg>
+                <div class="menuTop__text">Basketball</div>
+            </a>
+;
+
+3) Shundan so'ng "LIVE" tab bosiladi.
+<div class="filters__tab" data-analytics-element="SCN_TAB" data-analytics-alias="live"><div class="filters__text filters__text--long">LIVE Games</div><div class="filters__text filters__text--short">LIVE</div></div>
+;
+
+4) "LIVE" tabi ichidagi barcha o'yinlarni saxifani  yuqoridan pastgacha ya'ni oxirigacha scroll qilgan qolda kuzatadi.
+;
+
+5) Kuzatgan vaqtda "1st Quarter" mavjud bo'lgan o'yinlarni kuzatishi kerak emas.
+<div class="event__stage"><div class="event__stage--block">1st Quarter<br>&nbsp;3<span class="blink">&nbsp;</span></div></div>
+;
+
+6) Kuzatgan vaqtda "Finished" mavjud bo'lgan o'yinlarni kuzatishi kerak emas.
+<div class="event__stage highlighted"><div class="event__stage--block">Finished</div></div>
+;
+
+7) Kuzatgan vaqtda "2nd Quarter" mavjud bo'lgan o'yinlarni kuzatishi kerak emas.
+<div class="event__stage"><div class="event__stage--block">2nd Quarter<br>&nbsp;3<span class="blink">&nbsp;</span></div></div>
+;
+
+8) Kuzatadi! : 
+-"Half Time" bo'lgan vaqtda 1 chorak natijasi va 2 chi chorak natijalarini qo'shadi. agar 1 chorakda 1chi va 2 chi  komandalar natijalarini qo'shadi, agar toq son bo'lsa va 2 chorakda 1chi va 2 chi  komandalar natijalarini qo'shadi, agar toq son bo'lsa u holda botga xabar jo'natadi. ( <div class="event__part event__part--home event__part--1">35</div>,<div class="event__part event__part--away event__part--1">22</div>) , (<div class="event__part event__part--home event__part--2">29</div> , <div class="event__part event__part--away event__part--2">26</div>) bo'ls
+<div id="g_3_xdFNAcr3" class="event__match event__match--withRowLink event__match--live event__match--last event__match--twoLine" data-event-row="true"><a title="Click for match detail!" href="https://www.flashscore.com/match/basketball/motilones-del-norte-Sb8YL6n1/toros-del-valle-Kr6EUdCd/?mid=xdFNAcr3" target="_self" class="eventRowLink" aria-label="Toros del Valle - Motilones del Norte" id="match-row-g_3_xdFNAcr3"></a><button data-state="closed" type="button" class="wcl-favorite_ggUc2 wcl-favoriteL_XlIW4 wcl-favoriteGray_LZl1A eventSubscriber__star--event" aria-label="Add this game to Favorites!" aria-describedby="match-row-g_3_xdFNAcr3" aria-pressed="false" data-testid="wcl-favorite-inactive"><svg fill="currentColor" viewBox="0 0 20 20" data-testid="wcl-icon-action-state-favorite" class="wcl-icon_WGKvC" width="18" height="18"><path fill-rule="evenodd" class="action-state-favorite" d="m9.35 0-2.1 6.85L.4 6.83 0 8.14l5.54 4.21-2.13 6.84 1.06.81L10 15.76 15.53 20l1.05-.8-2.12-6.85L20 8.15l-.4-1.32-6.85.02L10.65 0h-1.3ZM8.4 7.8 10 2.57l1.6 5.21.66.5h5.2l-4.22 3.2-.25.81 1.63 5.21-4.22-3.23h-.8l-4.22 3.23 1.63-5.2-.26-.82-4.22-3.2h5.21l.66-.5Z"></path></svg></button><div class="event__stage"><div class="event__stage--block">Half Time</div></div><img crossorigin="anonymous" class="event__logo event__logo--home" loading="lazy" src="https://static.flashscore.com/res/image/data/YoZkcslC-IgR4gNN4.png"><div class="event__participant event__participant--home">Toros del Valle</div><img crossorigin="anonymous" class="event__logo event__logo--away" loading="lazy" src="https://static.flashscore.com/res/image/data/b1Utf4iT-8OB6uE23.png"><div class="event__participant event__participant--away">Motilones del Norte</div><span class="wcl-bold_NZXv6 wcl-scores-simple-text-01_-OvnR wcl-scores_Na715 wcl-tableScore_FdKIN wcl-isLive_OkJtj wcl-isBold_eKUSd wcl-isPrimary_P3ji- event__score event__score--home" data-testid="wcl-tableScore" data-type="primary" data-highlighted="false" data-live="true" data-side="1">44</span><span class="wcl-bold_NZXv6 wcl-scores-simple-text-01_-OvnR wcl-scores_Na715 wcl-tableScore_FdKIN wcl-isLive_OkJtj wcl-isBold_eKUSd wcl-isPrimary_P3ji- event__score event__score--away" data-testid="wcl-tableScore" data-type="primary" data-highlighted="false" data-live="true" data-side="2">30</span><div class="event__part event__part--home event__part--1">25</div><div class="event__part event__part--away event__part--1">14</div><div class="event__part event__part--home event__part--2">19</div><div class="event__part event__part--away event__part--2">16</div><a href="https://www.flashscore.com/match/basketball/motilones-del-norte-Sb8YL6n1/toros-del-valle-Kr6EUdCd/?mid=xdFNAcr3" class="event__icon event__icon--tv" aria-label="TV / Live Streaming: YouTube" aria-describedby="match-row-g_3_xdFNAcr3" data-state="closed"><svg fill="currentColor" viewBox="0 0 20 20" data-testid="wcl-icon-incidents-tv" class="wcl-icon_WGKvC wcl-matchRowIcon_HmASY" width="14" height="14" data-live="false"><path fill-rule="evenodd" class="incidents-tv" d="M2.47 2 0 4.47v7.47l2.47 2.47h6.84v2.08H2.07v1.38h15.87v-1.38h-7.25v-2.08h6.84L20 11.94V4.47L17.53 2H2.47Zm-1.1 9.37V5.04l1.67-1.67h13.92l1.67 1.67v6.33l-1.67 1.67H3.04l-1.67-1.67Z"></path></svg></a><a class="event__icon event__icon--standing" aria-label="Click to see lineups!" aria-describedby="match-row-g_3_xdFNAcr3"><svg fill="currentColor" viewBox="0 0 20 20" data-testid="wcl-icon-incidents-lineup" class="wcl-icon_WGKvC wcl-matchRowIcon_HmASY" width="14" height="14" data-live="false"><path fill-rule="evenodd" class="incidents-lineup" d="m10.75 3.58 2.07-2.08h4.02L20 4.67v7.18h-4.14v-1.38h2.77V5.23l-2.36-2.36h-2.88l-2.07 2.08H8.68L6.61 2.87H3.73L1.38 5.24v5.23h2.76v1.37H0V4.67L3.16 1.5h4.02l2.07 2.08h1.5Zm3.74 13.79V7.7h1.37v11.03H4.14V7.71H5.5v9.66h8.98Z"></path></svg></a><div class="liveBetWrapper" data-bookmaker-id="417"><a aria-describedby="match-row-g_3_xdFNAcr3" class="wcl-badgeLiveBet_8XqLc wcl-isActive_n3xPi wcl-isAnimated_8eufS" aria-label="Bet on this match now LIVE!" data-testid="wcl-badgeLiveBet-animated"><svg viewBox="1 1 24 20" aria-hidden="true"><defs><clipPath id="clip"><path d="M0,22v-22h26v22z"></path></clipPath></defs><g clip-path="url(#clip)" transform="matrix(1,0,0,1,0,0)"><g transform="matrix(1,0,0,1,-15,5)" opacity="0"><path d="M4.74949,9h-3.573v-5.841h1.08v4.896h2.493zM6.65532,9h-1.08v-5.841h1.08zM10.6918,9h-1.18804l-2.043,-5.841h1.143l1.52104,4.482l1.521,-4.482h1.08zM17.228,8.055v0.945h-3.69v-5.841h3.654v0.954h-2.574v1.467h2.385v0.936h-2.385v1.539z"></path><animateTransform attributeName="transform" type="translate" values="0 0;16 0;16 0;0 0;0 0" dur="3.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.13;0.37;0.5;1" keySplines="0.5 0.35 0.15 1;0.5 0.35 0.15 1;0.5 0.35 0.15 1;0.5 0.35 0.15 1" additive="sum" fill="freeze"></animateTransform><animate attributeName="opacity" values="0;1;1;0;0" dur="3.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.13;0.37;0.5;1" keySplines="0.5 0.35 0.15 1;0.5 0.35 0.15 1;0.5 0.35 0.15 1;0.5 0.35 0.15 1" additive="sum" fill="freeze"></animate></g><g transform="matrix(1,0,0,1,-12,5)" opacity="0"><path d="M3.63777,9h-2.277v-5.841h2.178c0.354,0 0.669,0.066 0.945,0.198c0.282,0.132 0.504,0.321 0.666,0.567c0.162,0.24 0.243,0.522 0.243,0.846c0,0.3 -0.069,0.561 -0.207,0.783c-0.132,0.222 -0.309,0.375 -0.531,0.459c0.288,0.084 0.519,0.246 0.693,0.486c0.18,0.234 0.27,0.519 0.27,0.855c0,0.492 -0.177,0.891 -0.531,1.197c-0.354,0.3 -0.837,0.45 -1.449,0.45zM3.48477,4.077h-1.044v1.503h1.044c0.246,0 0.435,-0.069 0.567,-0.207c0.138,-0.138 0.207,-0.318 0.207,-0.54c0,-0.228 -0.069,-0.411 -0.207,-0.549c-0.132,-0.138 -0.321,-0.207 -0.567,-0.207zM3.61977,6.489h-1.179v1.602h1.179c0.27,0 0.48,-0.072 0.63,-0.216c0.15,-0.15 0.225,-0.342 0.225,-0.576c0,-0.234 -0.075,-0.426 -0.225,-0.576c-0.15,-0.156 -0.36,-0.234 -0.63,-0.234zM10.4867,8.055v0.945h-3.68999v-5.841h3.65399v0.954h-2.57399v1.467h2.38499v0.936h-2.38499v1.539zM13.6692,9h-1.089v-4.887h-1.692v-0.954h4.491v0.954h-1.71z"></path><animateTransform attributeName="transform" type="translate" values="0 0;0 0;15 0;15 0;0 0" dur="3.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;0.63;0.87;1" keySplines="0.5 0.35 0.15 1;0.5 0.35 0.15 1;0.5 0.35 0.15 1;0.5 0.35 0.15 1" additive="sum" fill="freeze"></animateTransform><animate attributeName="opacity" values="0;0;1;1;0" dur="3.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;0.63;0.87;1" keySplines="0.5 0.35 0.15 1;0.5 0.35 0.15 1;0.5 0.35 0.15 1;0.5 0.35 0.15 1" additive="sum" fill="freeze"></animate></g><g transform="matrix(6.123233995736766e-17,1,-1,6.123233995736766e-17,25,7)"><g transform="matrix(-1,2.4492935982947064e-16,-2.4492935982947064e-16,-1,7,4.5)"><path class="wcl-arrow_xSabT" d="M5.70688,0l-2.70704,2.46585l-2.70674,-2.4653l-0.29311,0.26721l2.99985,2.73224l3.00015,-2.73279l-0.29251,-0.26721z"></path></g></g></g></svg></a></div></div>
+
+Xabar namunasi:
+
+1# Komanda1 va Komanda2
+
+1 chorak -toq;
+2 chorak -toq.
+;
+
+9) Agar "3rd Quarter" bo'layotgan o'yin bo'lsa u holda ham 1 chi chorak va 2 chi chorak natijalari toq bo'lsagina botga xabar jo'natadi.
+ <div class="event__stage"><div class="event__stage--block">3rd Quarter<br>&nbsp;10<span class="blink">&nbsp;</span></div></div> 
+Xabar namunasi:
+
+1# Komanda1 va Komanda2
+
+1 chorak -toq;
+2 chorak -toq;
+3 chorak -toq.
+;
+;
+
+10) Agar "4th Quarter" bo'layotgan o'yin mavjud bo'lsa u holda 1 chi chorak toq, 2 chi chorak toq, 3 chi chorak toq bo'lsagina xabar jo'natadi. Agar 3 chi chorak juft bo'lsa natija u holda xabar jo'natmaydi.
+<div class="event__stage highlighted"><div class="event__stage--block">4th Quarter<br>&nbsp;1<span class="blink">&nbsp;</span></div></div>
+<div class="event__part event__part--home event__part--3">19</div>
+<div class="event__part event__part--away event__part--3">18</div>
+;
+
+11) Dastur ishga tushgach 1 ta o'yin xabari 1 marta jo'natiladi loop bo'lib xar skaner bo'lganda jo'natmaydi.
